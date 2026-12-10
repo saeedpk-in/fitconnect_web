@@ -1,0 +1,11 @@
+**/.env*
+**/*.log
+**/*.tsbuildinfo
+**/node_modules/
+**/.next/
+.pnpm-store/
+.checks/
+supabase/
+phases/
+*.md
+*.zip

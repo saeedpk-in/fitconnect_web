@@ -1,0 +1,9 @@
+node_modules/
+.next/
+.env*
+*.tsbuildinfo
+.pnpm-store/
+.checks/
+*.log
+*.zip
+.vercel/
