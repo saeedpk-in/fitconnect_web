@@ -1,0 +1,20 @@
+# Secrets & local handoff files
+.env
+.env.*
+!.env.example
+supabase_saeed.md
+
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+.coverage
+
+# OS
+.DS_Store
