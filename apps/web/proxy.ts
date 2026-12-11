@@ -34,5 +34,15 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/", "/diet", "/workouts", "/weight", "/sleep", "/sign-in", "/sign-up"],
+  matcher: [
+    "/",
+    "/diet",
+    "/workouts",
+    "/weight",
+    "/sleep",
+    "/connect",
+    "/api/mcp/:path*",
+    "/sign-in",
+    "/sign-up",
+  ],
 };

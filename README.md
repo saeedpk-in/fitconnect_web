@@ -9,6 +9,7 @@ Saeed owns the Next.js dashboard and the Supabase data layer. FitConnect lets us
 | `/workouts` | Add and view workouts with title, duration, and optional exercises and sets. |
 | `/weight` | Add weigh-ins in kg. Show latest value, history and chart. |
 | `/sleep` | Show wake date, sleep duration, history and trend. A manual add form is optional. |
+| `/connect` | Set up an OAuth client, issue a one-time six-digit code, review connections and revoke access. |
 | `/sign-up`, `/sign-in` | Supabase email and password authentication, with a local demo when no Supabase environment is configured. |
 
 ## Run the frontend demo
@@ -48,5 +49,29 @@ With the Supabase variables set, restart `pnpm dev` and sign in with a synthetic
 To verify a live connection, sign in, log idli and sambar as two meal items, reload Diet, and compare the total on Overview. Sign in with a second synthetic account in a separate browser session and check that the first account's journal entries are absent.
 
 [Phase 3](phases/03-integration-release.md) covers Vercel deployment and the shared MCP checks.
+
+See the [release notes and demo sequence](phases/RELEASE.md) for verification results. Use the Next.js preset with `apps/web` as the Vercel root, including workspace files outside that directory. Production builds require HTTPS origins for both URLs and a Supabase publishable key. For later releases, run the checks above, then run these commands from the workspace root with the Vercel CLI signed in.
+
+```sh
+vercel link --project fitconnect-xjlyrov --scope adithyansreenilabs-5100
+vercel deploy
+```
+
+Test the preview with an existing synthetic account. After review, run `vercel deploy --prod` from the same linked workspace. Email confirmation links use the configured production origin.
+
+## Connect via MCP
+
+Set `NEXT_PUBLIC_MCP_URL` to `https://fitconnect-mcp-851568978403.asia-south1.run.app/mcp`. The server also needs two private variables in the web app's ignored local environment file or the Vercel Production environment. Redeploy after setting them.
+
+- `SUPABASE_SECRET_KEY` is the project’s server key with the `sb_secret_` prefix.
+- `PAIRING_CODE_HMAC_SECRET` is the same 64 hexadecimal characters used by Cloud Run. Use that exact string as the UTF-8 key. Never prefix either private variable with `NEXT_PUBLIC_`.
+
+Sign in, open **Connect via MCP** and copy the setup commands for an OAuth-capable client. Generate a code and enter it only on the FitConnect Cloud Run approval page opened by the client. Codes expire in five minutes. Refresh the connections list after approval. Disconnect the test client and verify its next request fails with HTTP 401. Connection listing and revocation use the signed-in session and work independently of the two issuance secrets.
+
+Run the signed-out smoke test with Node from the repository root. It makes no authenticated writes.
+
+```sh
+node apps/web/tests/mcp-smoke.mjs https://fitconnect-xjlyrov.vercel.app
+```
 
 Use [WEB-TASKS.md](WEB-TASKS.md) for build order and [WEB-DATA-CONTRACT.md](WEB-DATA-CONTRACT.md) for schema and aggregation rules.
