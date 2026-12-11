@@ -1,6 +1,23 @@
-# FitConnect web app
+# FitConnect
 
-Saeed owns the Next.js dashboard and the Supabase data layer. FitConnect lets users sign in with email and password, log fitness data, and see their progress over time.
+FitConnect is an agentic fitness journal. Its primary workflow is a conversation with an AI agent that connects to the FitConnect MCP server. The agent can read a user's fitness history and, with the user's confirmation, record meals, workouts, weight and sleep.
+
+The web dashboard presents that shared data through an overview, tracker pages and charts. It also provides account sign-in and controls for connecting or disconnecting agents. Manual meal, workout and weight forms are available for direct entry.
+
+## Using FitConnect with an agent
+
+1. Sign in to the [FitConnect dashboard](https://fitconnect-xjlyrov.vercel.app) and open **Connect via MCP**.
+2. Connect an OAuth-capable MCP client to `https://fitconnect-mcp-851568978403.asia-south1.run.app/mcp`. Generate a six-digit code in the dashboard and enter it on the authorization page opened by the client.
+3. Ask the connected agent to review your history or log a meal, workout, weight or sleep. Review estimates and confirm details before the agent saves them.
+4. Open the dashboard to review the resulting entries and progress. Manage or disconnect clients on the connection page.
+
+Muse, ChatGPT dot, Grokbot, Gemini and other agents are potential clients. Availability and support for remote MCP, OAuth and write tools depend on each host and should be tested individually. WhatsApp through Instinct is a proposed channel that requires a compatible integration. Photo and video understanding depends on the agent and channel. Media upload and processing are not established capabilities of this web application or MCP server.
+
+The web app uses Next.js and Supabase. The MCP service runs on Cloud Run and shares the same owner-scoped tracker database. The web and MCP teams coordinate changes to shared fields and behavior. See [the project overview](project-overview.md), [the web data contract](WEB-DATA-CONTRACT.md), and [the release checklist](phases/03-integration-release.md).
+
+## Test account
+
+The local frontend demo uses synthetic data and accepts any valid-looking email and a password of at least eight characters when Supabase variables are unset. Its entries reset on refresh. A persistent hosted test account and its sample records still need to be provisioned through Supabase Auth. Store shared test credentials securely and use only synthetic data.
 
 | Route | What to build |
 | --- | --- |
@@ -66,7 +83,7 @@ Set `NEXT_PUBLIC_MCP_URL` to `https://fitconnect-mcp-851568978403.asia-south1.ru
 - `SUPABASE_SECRET_KEY` is the project’s server key with the `sb_secret_` prefix.
 - `PAIRING_CODE_HMAC_SECRET` is the same 64 hexadecimal characters used by Cloud Run. Use that exact string as the UTF-8 key. Never prefix either private variable with `NEXT_PUBLIC_`.
 
-Sign in, open **Connect via MCP** and copy the setup commands for an OAuth-capable client. Generate a code and enter it only on the FitConnect Cloud Run approval page opened by the client. Codes expire in five minutes. Refresh the connections list after approval. Disconnect the test client and verify its next request fails with HTTP 401. Connection listing and revocation use the signed-in session and work independently of the two issuance secrets.
+Sign in and open **Connect via MCP** for Muse, ChatGPT dot, ChatGPT Plugins, and other MCP client setup. Generate a code and enter it only on the FitConnect Cloud Run approval page opened by the client. Codes expire in five minutes. After pairing, copy the agent instructions and ask the client to summarize today's logged meals. Refresh the connections list after approval. Disconnect the test client and verify its next request fails with HTTP 401. Connection listing and revocation use the signed-in session and work independently of the two issuance secrets.
 
 Run the signed-out smoke test with Node from the repository root. It makes no authenticated writes.
 

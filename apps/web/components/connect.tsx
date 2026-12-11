@@ -268,32 +268,97 @@ export function Connect() {
           <CopyButton text={endpoint} label="Copy URL" />
         </section>
         <Pairing live={live} />
-        <section className="card gap-4">
+        <section className="card gap-5 lg:col-span-2">
           <h2>
             <Terminal size={18} />
             Client setup
           </h2>
-          <strong>Codex CLI</strong>
-          <pre className="whitespace-pre-wrap rounded-lg border bg-zinc-50 p-3 text-[13px] leading-relaxed">
-            {commands}
-          </pre>
-          <CopyButton text={commands} label="Copy commands" />
+          <div className="grid gap-6 lg:grid-cols-2">
+            <div className="space-y-3">
+              <h3 className="font-semibold">Muse, ChatGPT dot and other agents</h3>
+              <ol className="muted list-decimal space-y-2 pl-5">
+                <li>
+                  In Muse, mention <strong>FitConnect</strong> by name if it appears in your
+                  agent&apos;s tools. For dot, select FitConnect if it appears under{" "}
+                  <strong>Plugins</strong>.
+                </li>
+                <li>
+                  For Claude and other clients with custom MCP support, add FitConnect in the
+                  client&apos;s tools or connections using the endpoint above and OAuth. Complete
+                  pairing when the FitConnect approval page opens.
+                </li>
+                <li>
+                  Paste the prompt below into the agent&apos;s standing instructions, or send it
+                  in chat if the agent accepts ongoing instructions there.
+                </li>
+              </ol>
+            </div>
+            <div className="space-y-3">
+              <h3 className="font-semibold">ChatGPT on the web</h3>
+              <ol className="muted list-decimal space-y-2 pl-5">
+                <li>
+                  Open <strong>Plugins</strong>, select <strong>+</strong>, then choose{" "}
+                  <strong>Add custom MCP server</strong>.
+                </li>
+                <li>
+                  Name it <strong>FitConnect</strong>, paste the endpoint above under{" "}
+                  <strong>Connection</strong>, and choose <strong>OAuth</strong>.
+                </li>
+                <li>
+                  Review the warning, select <strong>Create as a plugin</strong>, and complete
+                  pairing when prompted. Review the tools and install the plugin.
+                </li>
+                <li>
+                  Start a new chat, type <strong>@</strong>, select <strong>FitConnect</strong>,
+                  and paste the prompt below.
+                </li>
+              </ol>
+              <p className="muted">
+                Creating custom MCP plugins requires an eligible Business or Enterprise/Edu
+                workspace and the relevant permissions. See the{" "}
+                <a
+                  className="text-link underline"
+                  href="https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt"
+                >
+                  ChatGPT setup guide
+                </a>
+                .
+              </p>
+            </div>
+          </div>
+          <details className="border-t pt-4">
+            <summary className="cursor-pointer font-medium">Codex CLI and MCP Inspector</summary>
+            <div className="mt-3 flex flex-col gap-3">
+              <pre className="whitespace-pre-wrap rounded-lg border bg-zinc-50 p-3 text-[13px] leading-relaxed">
+                {commands}
+              </pre>
+              <CopyButton text={commands} label="Copy commands" />
+              <p className="muted">
+                In MCP Inspector, use the endpoint above with OAuth. Dynamic client registration
+                is available at <code>/register</code>. Inspector can also use{" "}
+                <code>mcp-inspector</code> as the OAuth client ID.
+              </p>
+            </div>
+          </details>
+        </section>
+        <section className="card gap-4">
+          <h2>
+            <Bot size={18} />
+            Agent instructions
+          </h2>
           <p className="muted">
-            For Claude, ChatGPT or MCP Inspector, add the server URL above in an OAuth-capable
-            client. Dynamic registration is available at <code>/register</code>. MCP Inspector can
-            also use <code>mcp-inspector</code>.
+            Use this prompt after pairing to tell your agent what to read, write and log in
+            FitConnect.
           </p>
-          <label className="font-medium" htmlFor="prompt">
-            Agent setup prompt
-          </label>
           <textarea
-            id="prompt"
+            aria-label="Agent instructions"
             readOnly
-            rows={6}
+            rows={8}
             className="w-full rounded-lg border p-3 text-sm leading-relaxed"
             value={agentPrompt}
           />
-          <CopyButton text={agentPrompt} label="Copy Prompt" />
+          <CopyButton text={agentPrompt} label="Copy instructions" />
+          <p className="muted">To test the connection, ask “What meals did I log today?”</p>
         </section>
         <Clients live={live} />
       </div>
