@@ -15,6 +15,11 @@ Muse, ChatGPT dot, Grokbot, Gemini and other agents are potential clients. Avail
 
 The web app uses Next.js and Supabase. The MCP service runs on Cloud Run and shares the same owner-scoped tracker database. The web and MCP teams coordinate changes to shared fields and behavior. See [the project overview](project-overview.md), [the web data contract](WEB-DATA-CONTRACT.md), and [the release checklist](phases/03-integration-release.md).
 
+## Repository branches
+
+- `main` contains the frontend web application and its Supabase data layer.
+- `adithyan` contains the MCP server code.
+
 ## Evaluation login
 
 **Sign in at [FitConnect](https://fitconnect-xjlyrov.vercel.app/sign-in) using the test credentials below.**
