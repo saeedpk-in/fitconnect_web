@@ -15,9 +15,16 @@ Muse, ChatGPT dot, Grokbot, Gemini and other agents are potential clients. Avail
 
 The web app uses Next.js and Supabase. The MCP service runs on Cloud Run and shares the same owner-scoped tracker database. The web and MCP teams coordinate changes to shared fields and behavior. See [the project overview](project-overview.md), [the web data contract](WEB-DATA-CONTRACT.md), and [the release checklist](phases/03-integration-release.md).
 
-## Test account
+## Evaluation login
 
-The local frontend demo uses synthetic data and accepts any valid-looking email and a password of at least eight characters when Supabase variables are unset. Its entries reset on refresh. A persistent hosted test account and its sample records still need to be provisioned through Supabase Auth. Store shared test credentials securely and use only synthetic data.
+**Sign in at [FitConnect](https://fitconnect-xjlyrov.vercel.app/sign-in) using the test credentials below.**
+
+| Field | Value |
+| --- | --- |
+| **Email** | `adithyansreenilabs@gmail.com` |
+| **Password** | `giPezL_CnHk2Zja` |
+
+The local frontend demo uses synthetic data and accepts any valid-looking email and a password of at least eight characters when Supabase variables are unset. Its entries reset on refresh.
 
 | Route | What to build |
 | --- | --- |
